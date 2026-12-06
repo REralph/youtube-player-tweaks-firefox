@@ -1,4 +1,4 @@
-# YouTube Player Tweaks
+# YouTube Player Tweaks – Firefox Extension
 
 ![Firefox](https://img.shields.io/badge/Firefox-extension-FF7139?logo=firefoxbrowser&logoColor=white)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)
@@ -40,7 +40,7 @@ cinema (theatre) mode, so you can read the comments beside a large video instead
 ### Try it (until Firefox restarts)
 
 1. Download `youtube-player-tweaks-1.0.7-unsigned.zip` from the
-   [latest release](https://github.com/REralph/youtube-player-tweaks/releases/latest) (or clone this repository).
+   [latest release](https://github.com/REralph/youtube-player-tweaks-firefox/releases/latest) (or clone this repository).
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and pick the downloaded zip (or `manifest.json` in a clone).
 
