@@ -4,7 +4,7 @@
 
 /* Colour of the watched part of the bar */
 .ytp-play-progress {
-    background: #5c6b73 !important;           /* <-- watched-part colour (grey) */
+    background: #2a2a2a !important;           /* <-- watched-part colour (near-black) */
 }
 
 /* Colour of the ball (current-time dot) only */
@@ -48,6 +48,23 @@
 /* Position */
 .ytp-chrome-controls {
     transform: translateY(10px) !important;   /* <-- buttons position: bigger = lower */
+}
+
+/* Size: smaller buttons so they stay clear of the progress bar's grab zone */
+.ytp-chrome-controls {
+    --button-scale: 0.75;                     /* <-- buttons size: 1 = normal, smaller = smaller */
+}
+.ytp-chrome-controls .ytp-left-controls,
+.ytp-chrome-controls .ytp-right-controls {
+    scale: var(--button-scale) !important;
+    translate: 0 calc((1 - var(--button-scale)) * 20px) !important;   /* keeps the bottom edge where it was */
+}
+.ytp-chrome-controls .ytp-left-controls  { transform-origin: left center !important; }
+.ytp-chrome-controls .ytp-right-controls { transform-origin: right center !important; }
+
+/* Keep the time text its normal size (delete this rule to shrink it with the buttons) */
+.ytp-chrome-controls .ytp-time-display > * {
+    font-size: calc(1em / var(--button-scale)) !important;
 }
 
 /* Fade (full brightness on hover) */
@@ -110,7 +127,19 @@ ytd-topbar-logo-renderer a#logo::after {
     top: 0 !important;
     bottom: 0 !important;
     left: 0 !important;
-    right: -100px !important;                 /* <-- extra width to the right: bigger = wider */
+    right: -246px !important;                 /* <-- extra width to the right: bigger = wider */
+}
+
+/* Remove the "+ Create" button from the top bar */
+#masthead ytd-button-renderer:has(button[aria-label="Create"]),
+#masthead #buttons ytd-button-renderer:has(path[d^="M12 3a1 1 0 00-1 1v7H4"]) {
+    display: none !important;
+}
+
+/* Notification count bubble: grey instead of red */
+ytd-notification-topbar-button-renderer .ytSpecIconBadgeShapeBadge {
+    background-color: #5c6b73 !important;     /* <-- bubble colour */
+    color: #fff !important;                   /* <-- number colour */
 }
 
 /* Hide the microphone / voice search button */
@@ -128,6 +157,21 @@ button[aria-label="Save to playlist"] .yt-spec-button-shape-next__button-text-co
     display: none !important;
 }
 
+/* Buttons under the video (like, dislike, share, save, ...): red icons, text unchanged */
+ytd-watch-metadata #actions .ytSpecButtonShapeNextIcon,
+ytd-watch-metadata #actions .yt-spec-button-shape-next__icon,
+ytd-watch-metadata #actions yt-icon,
+ytd-watch-metadata #actions yt-animated-icon {
+    color: #8b1e1e !important;                /* <-- icon colour (same red as the ball) */
+    fill: #8b1e1e !important;
+}
+ytd-watch-metadata #actions .ytSpecButtonShapeNextIcon svg,
+ytd-watch-metadata #actions yt-icon svg,
+ytd-watch-metadata #actions yt-animated-icon svg,
+ytd-watch-metadata #actions yt-animated-icon svg path {
+    fill: #8b1e1e !important;                 /* <-- same red, for the animated like icon */
+}
+
 /* Thumbnail hover previews: always hide subtitles/captions */
 .ytp-inline-preview-mode .ytp-caption-window-container,
 #inline-preview-player .ytp-caption-window-container,
@@ -136,20 +180,38 @@ ytd-video-preview .ytp-caption-window-container {
     display: none !important;
 }
 
+/* Thumbnail hover previews: no volume button and no CC button */
+yt-inline-player-controls .ytInlinePlayerControlsTopRightControlsCircleButton:has(yt-mute-toggle-button),
+yt-inline-player-controls .ytInlinePlayerControlsTopRightControlsCircleButton:has(yt-closed-captions-toggle-button),
+yt-inline-player-controls yt-mute-toggle-button,
+yt-inline-player-controls yt-closed-captions-toggle-button {
+    display: none !important;
+}
+
+/* Remove YouTube Premium promos + "featured"/sponsored cards everywhere */
+ytd-rich-item-renderer:has(a[href*="youtube.com/premium"]),
+ytd-rich-item-renderer:has(a[href^="/premium"]),
+ytd-rich-section-renderer:has(a[href*="youtube.com/premium"]),
+ytd-rich-section-renderer:has(a[href^="/premium"]),
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-statement-banner-renderer,
+ytd-banner-promo-renderer,
+ytd-mealbar-promo-renderer,
+ytd-primetime-promo-renderer,
+ytd-brand-video-singleton-renderer,
+ytd-brand-video-shelf-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-search-pyv-renderer,
+#masthead-ad,
+#player-ads {
+    display: none !important;
+}
+
 /* Hide YouTube logo on videos embedded in other websites */
 .ytp-youtube-button,
 .ytp-watermark {
     display: none !important;
-}
-
-/* Remove the "+ Create" button from the top bar */
-#masthead ytd-button-renderer:has(button[aria-label="Create"]),
-#masthead #buttons ytd-button-renderer:has(path[d^="M12 3a1 1 0 00-1 1v7H4"]) {   /* plus icon: works in any language */
-    display: none !important;
-}
-
-/* Notification count bubble: grey instead of red */
-ytd-notification-topbar-button-renderer .ytSpecIconBadgeShapeBadge {
-    background-color: #5c6b73 !important;     /* <-- bubble colour (same grey as the progress bar) */
-    color: #fff !important;                   /* <-- number colour */
 }

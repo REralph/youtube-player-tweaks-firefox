@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Player Tweaks",
-  "version": "1.0.7",
+  "version": "1.0.14",
   "description": "Personal YouTube player styles + a Comments button for cinema (theater) mode.",
   "browser_specific_settings": {
     "gecko": {
@@ -16,7 +16,7 @@
     {
       "matches": ["https://www.youtube.com/*"],
       "css": ["player.css", "cinema-comments.css"],
-      "js": ["cinema-comments.js"],
+      "js": ["cinema-comments.js", "preview-sound.js"],
       "run_at": "document_idle",
       "all_frames": true
     }
